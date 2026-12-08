@@ -1,0 +1,20 @@
+services:
+  genius:
+    build: .
+    image: genius:latest
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      # Set a long random value to keep sessions/tokens stable across volume restores;
+      # if unset, a key is generated into the data volume on first boot.
+      GENIUS_SECRET: ${GENIUS_SECRET:-}
+      GENIUS_ALLOW_PRIVATE_HTTP: ${GENIUS_ALLOW_PRIVATE_HTTP:-0}
+    volumes:
+      - genius-data:/app/data
+    stop_grace_period: 20s
+
+volumes:
+  genius-data:

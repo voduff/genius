@@ -1,0 +1,22 @@
+name: Block request
+description: Suggest a new block, or a change to an existing one
+labels: [block]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Block name
+      placeholder: "e.g. Create Poll"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What should it do?
+      description: What would you configure on it, and what should it produce for later blocks?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What would you build with it?

@@ -1,0 +1,45 @@
+{
+  "name": "genius",
+  "version": "0.1.0",
+  "description": "Open-source visual Discord bot builder with built-in bot hosting and a command marketplace.",
+  "license": "0BSD",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/voduff/genius.git"
+  },
+  "homepage": "https://github.com/voduff/genius#readme",
+  "bugs": {
+    "url": "https://github.com/voduff/genius/issues"
+  },
+  "keywords": [
+    "discord",
+    "discord-bot",
+    "bot-builder",
+    "no-code",
+    "visual-programming",
+    "discord.js",
+    "self-hosted"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c gray,white \"npm run dev -w @genius/server\" \"npm run dev -w @genius/web\"",
+    "build": "npm run build -w @genius/web",
+    "start": "npm run start -w @genius/server",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "concurrently": "^9.1.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
